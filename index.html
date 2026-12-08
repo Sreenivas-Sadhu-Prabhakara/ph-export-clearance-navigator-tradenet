@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>PH export clearance navigator (TradeNet) · Open MSME</title>
+  <meta name="description" content="Pick a commodity and a destination and get the Philippine agency clearances (BPI, BFAR, FDA, SRA, PCA and others), the TradeNet steps, and whether you need ATIGA Form D, ACFTA Form E, an RCEP certificate or a PCCI non-preferential CoO — free, in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="PH export clearance navigator (TradeNet) · Open MSME">
+  <meta property="og:description" content="Which agency clearances, which TradeNet steps, and which certificate of origin your first Philippine export needs.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">export clearance</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Export · Philippines</div>
+        <h1>PH export clearance navigator (TradeNet)</h1>
+        <p class="lede">Pick what you are shipping and where it is going. Get the agency clearances you need, the TradeNet steps in order, and the right certificate of origin: Form D, Form E, RCEP, or a PCCI non-preferential CoO.</p>
+        <div class="who">
+          <span class="pill">First-time agri, food &amp; fishery exporters</span>
+          <span class="pill reg">TradeNet · BPI · BFAR · FDA · SRA · PCA</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <section class="card" aria-labelledby="h-in">
+          <h2 id="h-in">1 · Your shipment</h2>
+          <div class="field">
+            <label for="commodity">Commodity</label>
+            <select id="commodity"></select>
+          </div>
+          <div class="field">
+            <label for="dest">Destination country</label>
+            <select id="dest"></select>
+          </div>
+          <div class="field">
+            <span class="lbl">Shipment facts</span>
+            <label class="chk"><input type="checkbox" id="cites"> The species is listed under CITES (e.g. orchids, some corals, seahorses)</label>
+            <label class="chk"><input type="checkbox" id="woodPack"> Packed on wooden pallets or in wooden crates</label>
+            <label class="chk"><input type="checkbox" id="halal"> Buyer requires a halal certificate</label>
+          </div>
+
+          <h2 class="sub2">2 · Origin test <span class="hint">for the certificate of origin</span></h2>
+          <div class="field">
+            <label for="wo">Wholly obtained in the Philippines?</label>
+            <select id="wo">
+              <option value="auto">Use the usual answer for this commodity</option>
+              <option value="yes">Yes — grown, harvested or caught here (PH vessel)</option>
+              <option value="no">No — uses imported materials</option>
+            </select>
+            <p class="small" id="wo-hint"></p>
+          </div>
+          <div id="rvc-box">
+            <div class="row2">
+              <div class="field">
+                <label for="fob">FOB value of the shipment</label>
+                <div class="inp has-pre"><span class="pre">₱</span><input type="text" id="fob" inputmode="decimal" autocomplete="off" placeholder="250,000.00"></div>
+              </div>
+              <div class="field">
+                <label for="vnm">Imported (non-originating) materials</label>
+                <div class="inp has-pre"><span class="pre">₱</span><input type="text" id="vnm" inputmode="decimal" autocomplete="off" placeholder="140,000.00"></div>
+              </div>
+            </div>
+            <p class="err" id="money-err" role="alert"></p>
+            <div id="thresholds"></div>
+          </div>
+        </section>
+
+        <section class="card sticky" aria-labelledby="h-out">
+          <h2 id="h-out">Summary</h2>
+          <div class="result-primary">
+            <div class="k">Agencies you deal with (besides BOC)</div>
+            <div class="agencies" id="agencies" aria-live="polite"></div>
+            <div class="sub" id="counts"></div>
+          </div>
+          <div class="result-primary coo">
+            <div class="k">Certificate of origin</div>
+            <div class="coo-main" id="coo-main" aria-live="polite">—</div>
+            <div class="sub" id="coo-sub"></div>
+          </div>
+          <div class="btnrow">
+            <button class="btn primary" id="copy" type="button">Copy checklist</button>
+            <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+          </div>
+          <p class="small" id="copy-msg" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="h-steps">
+        <h2 id="h-steps">3 · Your clearance route, step by step</h2>
+        <div id="steps"></div>
+      </section>
+
+      <section class="card" id="dest-card" aria-labelledby="h-dest">
+        <h2 id="h-dest">Importing-country requirements that affect what you file</h2>
+        <ul class="reqs" id="dest-reqs"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="h-coo">
+        <h2 id="h-coo">4 · Certificate of origin options</h2>
+        <div class="tablewrap">
+          <table class="breakdown cootable">
+            <thead><tr><th>Agreement</th><th>Proof of origin</th><th>Issued by</th><th>Origin test</th></tr></thead>
+            <tbody id="coo-rows"></tbody>
+          </table>
+        </div>
+        <p class="note" id="nonpref"></p>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p><strong>Agency clearances.</strong> Each commodity maps to the regulator that clears it for export: DA-BPI for plants and plant products (phytosanitary certificate), DA-BFAR for fish and other aquatic products, FDA-PH for processed food made under a License to Operate, the Sugar Regulatory Administration for sugar and molasses, the Philippine Coconut Authority for coconut products, PhilFIDA for abaca and natural fibers, and DA-NMIS/BAI for meat. Ticking a shipment fact adds a CITES permit (RA 9147), ISPM 15 wood packaging, or a halal certificate. Items are split into <em>one-time</em> registrations and <em>per-shipment</em> permits.</p>
+        <p><strong>TradeNet.</strong> TradeNet is the Philippine National Single Window: agencies issue their licences, permits, clearances and certificates (LPCOs) through it, and the approved LPCOs are linked to your export declaration at the Bureau of Customs. Not every LPCO of every agency is on TradeNet yet, so each step says “apply in TradeNet if the agency has this LPCO there, otherwise at the agency”.</p>
+        <p><strong>Certificate of origin.</strong> The destination decides which trade agreements can give your buyer a lower duty: ATIGA Form D inside ASEAN, ACFTA Form E for China, PJEPA/AJCEP and RCEP for Japan, AKFTA and RCEP for Korea, AANZFTA and RCEP for Australia and New Zealand, AIFTA for India, the EU GSP+ REX statement for the EU, and self-declared schemes for the UK and EFTA. Goods wholly obtained in the Philippines qualify outright. Otherwise the tool runs the regional value content test <code>RVC = (FOB − imported materials) ÷ FOB × 100</code> in exact integer centavos against each agreement's threshold (editable). Where no agreement applies, or the goods fail every test, the route is a non-preferential CoO from PCCI.</p>
+        <details class="assumptions">
+          <summary>Assumptions &amp; limits</summary>
+          <p>Default RVC thresholds: 40 % for ATIGA, ACFTA, RCEP, AJCEP, PJEPA, AKFTA and AANZFTA; 35 % for AIFTA (which also needs a change in tariff subheading). Many HS codes have a product-specific rule instead, so check the rule for your code. EU, UK and EFTA schemes use product-specific rules only, so the tool never marks them as passing automatically.</p>
+          <p>“Wholly obtained” defaults to yes for fresh produce, grains, catch and raw fibre, and no for processed goods. Fish counts as wholly obtained only if caught by a Philippine-flagged vessel.</p>
+          <p>Fees, processing times and document names change. Confirm every item with the agency before you ship.</p>
+          <p>Nothing you type leaves your browser.</p>
+        </details>
+        <div class="note">A navigator to plan your first shipment, not a legal ruling. Check current rules with each agency and your customs broker.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/navigator.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

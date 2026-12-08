@@ -1,0 +1,6 @@
+{
+  "name": "ph-export-clearance-navigator-tradenet",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

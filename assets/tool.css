@@ -1,0 +1,28 @@
+/* Export clearance navigator — tool-specific layout. Shared look lives in style.css. */
+.wrap > section.card { margin:22px 0; }
+.wrap > .cols.calc { padding-bottom:0; }
+[hidden] { display:none !important; }
+.small { font-size:.82rem; color:var(--ink-3); margin:4px 0 0; }
+.lbl { display:block; font-weight:600; font-size:.86rem; margin-bottom:6px; }
+.field > label.chk, .chk { display:flex; gap:8px; align-items:flex-start; font-size:.88rem; color:var(--ink-2); margin:6px 0; font-weight:400; }
+.chk input { margin-top:3px; accent-color:var(--tool); }
+h2.sub2 { margin-top:22px; }
+h2.sub2 .hint { font-weight:400; font-size:.78rem; color:var(--ink-3); }
+.thr { margin-bottom:8px; }
+input[aria-invalid=true] { outline:2px solid var(--bad); }
+.err { color:var(--bad); font-size:.85rem; min-height:1.2em; margin:4px 0 0; }
+.agencies { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 6px; }
+.agencies .pill { font-size:.82rem; font-weight:700; }
+.coo-main { font-size:1.15rem; font-weight:800; color:var(--tool-text); margin:6px 0 4px; }
+.phase { font-size:.8rem; font-family:var(--mono); text-transform:uppercase; letter-spacing:.05em; color:var(--tool-text); margin:20px 0 0; }
+.steps li p, .reqs li p { margin:3px 0 0; font-size:.9rem; }
+.steps li strong, .reqs li strong { color:var(--ink); }
+.reqs { padding-left:18px; }
+.reqs li { margin:10px 0; color:var(--ink-2); }
+.tablewrap { overflow-x:auto; }
+.cootable th { text-align:left; font-size:.8rem; color:var(--ink-3); }
+.cootable td { vertical-align:top; font-size:.88rem; }
+.badge { display:inline-block; font-size:.74rem; font-weight:700; padding:2px 8px; border-radius:999px; border:1px solid currentColor; }
+.badge.ok { color:var(--ok); } .badge.bad { color:var(--bad); } .badge.warn { color:var(--warn); }
+@media (max-width:520px){ .row2 { grid-template-columns:1fr; } }
+@media print { .btnrow, .themer, .topbar a.home, #copy-msg { display:none; } }
