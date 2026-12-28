@@ -154,7 +154,7 @@
   }
 
   function shortDoc(code) {
-    return { ATIGA: "ATIGA Form D", ACFTA: "ACFTA Form E", RCEP: "RCEP CoO", AJCEP: "Form AJ", PJEPA: "Form JP", AKFTA: "Form AK",
+    return { ATIGA: "ATIGA Form D", ACFTA: "ACFTA Form E", RCEP: "RCEP CoO", AJCEP: "Form AJ", PJEPA: "Form JP", PKFTA: "Form PH-KR", AKFTA: "Form AK",
       AANZFTA: "Form AANZ", AIFTA: "Form AI", EUGSP: "REX statement on origin", UKDCTS: "UK DCTS origin statement", EFTA: "EFTA origin declaration" }[code] || code;
   }
 

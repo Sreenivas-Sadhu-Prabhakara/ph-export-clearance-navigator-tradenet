@@ -58,11 +58,13 @@ to know which agencies to deal with before their first shipment.
 | RA 9147 Wildlife Resources Conservation and Protection Act; CITES | CITES export permit (DENR-BMB terrestrial, DA-BFAR aquatic) |
 | ISPM 15 | Wood packaging treatment and marking |
 | ATIGA (Form D), ACFTA (Form E), RCEP, AJCEP (Form AJ), PJEPA (Form JP), AKFTA (Form AK), AANZFTA, AIFTA (Form AI) | Preferential proof of origin by destination. RVC test with default 40 % (AIFTA 35 % + CTSH), editable |
-| EU GSP+ (REX), UK DCTS, EFTA–Philippines FTA | Self-declared origin statements. Product-specific rules only, so these are never auto-passed |
+| Philippines–Korea FTA, in force 31 December 2024 (EO 80; BOC CMO 11-2024): Form PH-KR from BOC after a Product Evaluation Report, or an approved-exporter origin declaration. Sources, read 22 December 2026: <https://portcalls.com/boc-releases-guidelines-on-proof-of-origin-preferential-tariffs-under-ph-korea-fta>, <https://philippineftas.dti.gov.ph/discover-fta/case-model-fta/pkfta> | Offered for South Korea beside AKFTA and RCEP. Its general origin rule could not be checked, so it is never auto-passed on a value test: look up your HS code's rule |
+| RA 10817 Philippine Halal Export Development and Promotion Act | Halal exports certified by a body accredited by the Philippine Accreditation Bureau. Indonesia: compulsory import halal certification moved to October 2028 by Government Regulation 40 of 2026 (BPJPH), check again |
+| EU GSP+ (REX), UK DCTS, EFTA–Philippines FTA | Self-declared origin statements. Product-specific rules only, so these are never auto-passed. A new EU GSP Regulation applies from 1 January 2027 (<https://policy.trade.ec.europa.eu/development-and-sustainability/generalised-scheme-preferences_en>): confirm the Philippines keeps GSP+ for shipments from that date |
 | PCCI | Non-preferential Certificate of Origin |
-| EU Council Regulation (EC) No 1005/2008 (IUU) | EU catch certificate for fishery exports |
+| EU Council Regulation (EC) No 1005/2008 (IUU) | EU catch certificate for fishery exports; since 10 January 2026 the EU buyer enters it in CATCH (<https://oceans-and-fisheries.ec.europa.eu/fisheries/rules/illegal-fishing_en>) |
 | US FDA food facility registration and prior notice; 21 CFR Part 123 | US food and seafood shipments |
-| GACC Decree No. 248 | Registration of overseas food manufacturers exporting to China |
+| GACC Decree No. 280, in force 1 June 2026 (replaced Decree No. 248); GACC Announcement 27 of 2026 (17 categories). Sources, read 22 December 2026: <https://www.cfs.gov.hk/english/export/export_fem/decree_no_280.html>, Singapore Food Agency trade circular on Decree No. 280 | Registration of overseas food manufacturers exporting to China; the 17 categories that need a home-authority recommendation, others self-apply through CIFER |
 
 ## Install and run
 

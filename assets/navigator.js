@@ -66,8 +66,8 @@
       why: "Wild species listed in the CITES appendices need an export permit under RA 9147 (Wildlife Resources Conservation and Protection Act): DENR-BMB for terrestrial plants and animals, DA-BFAR for aquatic and marine species." },
     ispm15: { agency: "BPI", kind: "ship", title: "ISPM 15 treated and marked wood packaging (pallets, crates)",
       why: "Solid wood packaging must be heat-treated or fumigated and carry the ISPM 15 mark. Use a treatment provider accredited by DA-BPI." },
-    halal: { agency: null, kind: "ship", title: "Halal certificate from an accredited halal certifying body (if the buyer requires it)",
-      why: "Buyer- or market-driven, not a Philippine export permit. Use a certifier recognised by the importing country." }
+    halal: { agency: null, kind: "ship", title: "Halal certificate from a halal certifying body accredited by the Philippine Accreditation Bureau",
+      why: "Goods exported from the Philippines as halal must be certified by a halal certifying body accredited by the Philippine Accreditation Bureau (RA 10817, Philippine Halal Export Development and Promotion Act). The certifier must also be accepted by the importing country or your buyer, so check both before you pay one." }
   };
 
   /* ---------- commodities ----------
@@ -113,9 +113,18 @@
     AJCEP: { name: "ASEAN–Japan Comprehensive Economic Partnership (AJCEP)", doc: "AJCEP Form AJ", issuer: "BOC", rvcPct: 40 },
     PJEPA: { name: "Philippines–Japan Economic Partnership Agreement (PJEPA)", doc: "PJEPA Form JP", issuer: "BOC", rvcPct: 40 },
     AKFTA: { name: "ASEAN–Korea FTA (AKFTA)", doc: "AKFTA Form AK", issuer: "BOC", rvcPct: 40 },
+    /* In force since 31 December 2024 (EO 80; BOC CMO 11-2024). Sources: portcalls.com BOC guidelines on PH-KR proof of
+       origin; philippineftas.dti.gov.ph/discover-fta/case-model-fta/pkfta. Its general value-content rule could not be
+       checked, so rvcPct is null: it never auto-passes on a value test. */
+    PKFTA: { name: "Philippines–Korea Free Trade Agreement (PH-KR FTA), in force since 31 December 2024",
+      doc: "Certificate of origin on Form PH-KR, applied for through the BOC portal after a Product Evaluation Report (BOC Export Coordination Division, or the export division of a port outside Metro Manila); or an origin declaration by an approved exporter",
+      issuer: "BOC", rvcPct: null,
+      psrText: "This tool has no checked general origin rule for the PH-KR FTA. Look up the product rule for your HS code, and compare the Korean duty under the PH-KR FTA, AKFTA and RCEP." },
     AANZFTA: { name: "ASEAN–Australia–New Zealand FTA (AANZFTA)", doc: "AANZFTA Certificate of Origin (Form AANZ)", issuer: "BOC", rvcPct: 40 },
     AIFTA: { name: "ASEAN–India Trade in Goods Agreement (AIFTA)", doc: "AIFTA Form AI", issuer: "BOC", rvcPct: 35, extra: "AIFTA's general rule pairs the value test with a change in tariff subheading (CTSH)." },
-    EUGSP: { name: "EU Generalised Scheme of Preferences (GSP+)", doc: "Statement on origin on the invoice by an exporter registered in the REX (Registered Exporter) system", issuer: "self (REX registration through BOC)", rvcPct: null },
+    EUGSP: { name: "EU Generalised Scheme of Preferences (GSP+)", doc: "Statement on origin on the invoice by an exporter registered in the REX (Registered Exporter) system", issuer: "self (REX registration through BOC)", rvcPct: null,
+      // New EU GSP Regulation applies from 1 January 2027 (policy.trade.ec.europa.eu, generalised-scheme-preferences); PH status after that date not confirmed.
+      psrText: "This scheme uses product-specific rules (often a tariff-heading change or sufficient processing); look up the rule for your HS code. A new EU GSP Regulation applies from 1 January 2027: for shipments from that date, confirm the Philippines still has GSP+ status before you claim it." },
     UKDCTS: { name: "UK Developing Countries Trading Scheme (DCTS)", doc: "Origin statement on the commercial document (check current UK DCTS rules of origin)", issuer: "self", rvcPct: null },
     EFTA: { name: "EFTA–Philippines Free Trade Agreement", doc: "Origin declaration on the invoice (check current EFTA–PH rules of origin)", issuer: "self", rvcPct: null }
   };
@@ -142,7 +151,7 @@
     switch (dest) {
       case "CN": return ["ACFTA", "RCEP"];
       case "JP": return ["PJEPA", "AJCEP", "RCEP"];
-      case "KR": return ["AKFTA", "RCEP"];
+      case "KR": return ["PKFTA", "AKFTA", "RCEP"];
       case "AU": case "NZ": return ["AANZFTA", "RCEP"];
       case "IN": return ["AIFTA"];
       case "GB": return ["UKDCTS"];
@@ -154,12 +163,18 @@
   var DEST_BY = {};
   DESTINATIONS.forEach(function (d) { DEST_BY[d.code] = d; });
 
+  /* GACC Decree No. 280, in force 1 June 2026, replaced Decree No. 248; the 17 categories are GACC Announcement 27 of 2026.
+     Sources: cfs.gov.hk/english/export/export_fem/decree_no_280.html; sfa.gov.sg trade circular on Decree No. 280. */
+  var GACC_TEXT = "Every overseas maker, processor and storage site of food exported to mainland China must be registered with the General Administration of Customs of China under GACC Decree No. 280 (in force since 1 June 2026; it replaced Decree No. 248). " +
+    "Foods in 17 categories (GACC Announcement 27 of 2026) need an audit and recommendation from the Philippine competent authority first: meat and meat products; casings; bird's nest; bee products; eggs; edible fats and oils; stuffed wheaten food; edible grains; grain flour and malt; dehydrated vegetables; seasoning powder; nuts and seeds; dried fruits; special dietary foods; health foods or supplements; dairy products; aquatic products. " +
+    "So fish and seafood, coconut and other edible oils, meat, grains and dried fruit such as dried mango need it. Other foods: the maker applies itself through CIFER (cifer.singlewindow.cn), with no fee. Registration lasts five years. Ask the agency that clears your product which Philippine office gives the recommendation; the registration number goes on the packaging.";
+
   /* ---------- requirements of the importing country that change what you file at home ---------- */
   function destinationRules(c, dest) {
     var out = [];
     if (c.fishery && EU.indexOf(dest) >= 0) {
       out.push({ title: "EU catch certificate validated by DA-BFAR",
-        why: "Wild-caught fishery products entering the EU need a catch certificate under Council Regulation (EC) No 1005/2008 (IUU fishing), validated by the flag-state authority, and must come from an establishment on the EU's approved list for the Philippines." });
+        why: "Wild-caught fishery products entering the EU need a catch certificate under Council Regulation (EC) No 1005/2008 (IUU fishing), validated by the flag-state authority, and must come from an establishment on the EU's approved list for the Philippines. Since 10 January 2026 your EU buyer must enter the certificate in the EU's CATCH IT system." });
     }
     if (dest === "US" && isFood(c)) {
       out.push({ title: "US FDA food facility registration and prior notice",
@@ -169,7 +184,7 @@
     }
     if (dest === "CN" && isFood(c)) {
       out.push({ title: "China GACC registration of the overseas food manufacturer",
-        why: "Manufacturers of food exported to China are registered with the General Administration of Customs of China under GACC Decree No. 248; the registration number goes on the packaging." });
+        why: GACC_TEXT });
     }
     return out;
   }
@@ -213,7 +228,7 @@
     var r = REGIMES[regimeCode];
     if (origin.wo) return { method: "WO", pass: true, text: "Wholly obtained in the Philippines — qualifies under the WO criterion (keep farm/catch records)." };
     if (r.rvcPct == null) {
-      return { method: "PSR", pass: null, text: "This scheme uses product-specific rules (often a tariff-heading change or sufficient processing); look up the rule for your HS code." };
+      return { method: "PSR", pass: null, text: r.psrText || "This scheme uses product-specific rules (often a tariff-heading change or sufficient processing); look up the rule for your HS code." };
     }
     var bp = origin.thresholdBp && origin.thresholdBp[regimeCode] != null ? origin.thresholdBp[regimeCode] : r.rvcPct * 100;
     if (origin.fob == null) return { method: "RVC", pass: null, thresholdBp: bp, text: "Enter FOB and non-originating material values to test the " + fmtPct(bp) + " RVC rule." };
@@ -242,6 +257,10 @@
     if (input.woodPack) keys.push("ispm15");
     if (input.halal) keys.push("halal");
     var items = keys.map(function (k) { var r = REQ[k]; return { key: k, agency: r.agency, kind: r.kind, title: r.title, why: r.why }; });
+    if (input.halal && d.code === "ID") items.forEach(function (i) {
+      // Indonesia: Government Regulation 40 of 2026 moved compulsory import halal certification to October 2028 (rule f-halal-export-ra10817).
+      if (i.key === "halal") i.why += " Indonesia: halal certification of imported food, drinks and cosmetics becomes compulsory in October 2028 (Government Regulation 40 of 2026; check again). The certificate must then be from BPJPH or a halal body BPJPH recognises.";
+    });
     var once = items.filter(function (i) { return i.kind === "once"; });
     var ship = items.filter(function (i) { return i.kind === "ship"; });
 

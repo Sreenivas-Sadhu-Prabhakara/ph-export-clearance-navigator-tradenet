@@ -53,7 +53,9 @@ test("destination rules: EU catch certificate, US FDA, China GACC", () => {
   assert.equal(us.destination.length, 2);
   assert.match(us.destination[1].why, /21 CFR Part 123/);
   const cn = N.navigate({ commodity: "processed", dest: "CN" });
-  assert.match(cn.destination[0].why, /Decree No\. 248/);
+  assert.match(cn.destination[0].why, /Decree No\. 280 \(in force since 1 June 2026; it replaced Decree No\. 248\)/);
+  assert.match(cn.destination[0].why, /17 categories/);
+  assert.match(eu.destination[0].why, /CATCH/);
   assert.equal(N.navigate({ commodity: "abaca", dest: "US" }).destination.length, 0);
   assert.equal(N.navigate({ commodity: "fresh-fruit", dest: "DE" }).destination.length, 0);
 });
@@ -62,7 +64,7 @@ test("destination -> preferential regime", () => {
   assert.deepEqual(N.regimesFor("TH"), ["ATIGA", "RCEP"]);
   assert.deepEqual(N.regimesFor("CN"), ["ACFTA", "RCEP"]);
   assert.deepEqual(N.regimesFor("JP"), ["PJEPA", "AJCEP", "RCEP"]);
-  assert.deepEqual(N.regimesFor("KR"), ["AKFTA", "RCEP"]);
+  assert.deepEqual(N.regimesFor("KR"), ["PKFTA", "AKFTA", "RCEP"]);
   assert.deepEqual(N.regimesFor("NZ"), ["AANZFTA", "RCEP"]);
   assert.deepEqual(N.regimesFor("IN"), ["AIFTA"]);
   assert.deepEqual(N.regimesFor("FR"), ["EUGSP"]);
@@ -153,4 +155,30 @@ test("TradeNet steps are ordered and numbered; text checklist covers everything"
   assert.match(txt, /EU catch certificate/);
   assert.match(txt, /REX/);
   assert.equal((txt.match(/^\[ \] \d+\./gm) || []).length, r.steps.length);
+});
+
+test("South Korea: PH-KR FTA offered, never auto-passed on a value test", () => {
+  const fob = N.parseCentavos("100000"), vnm = N.parseCentavos("90000"); // RVC 10 %: fails AKFTA and RCEP
+  const r = N.navigate({ commodity: "processed", dest: "KR", fob, vnm });
+  const pk = r.coo.regimes.find((x) => x.code === "PKFTA");
+  assert.match(pk.doc, /Form PH-KR/);
+  assert.equal(pk.origin.pass, null);
+  assert.match(pk.origin.text, /PH-KR FTA, AKFTA and RCEP/);
+  // AKFTA and RCEP fail, but the PH-KR rule is unknown, so the tool must not say "no preferential route".
+  assert.equal(r.coo.nonPref.primary, false);
+  const hi = N.navigate({ commodity: "processed", dest: "KR", fob, vnm: N.parseCentavos("1000") });
+  assert.deepEqual(hi.coo.qualifying, ["AKFTA", "RCEP"]);
+  // Wholly obtained goods qualify under all three.
+  assert.deepEqual(N.navigate({ commodity: "fresh-fruit", dest: "KR" }).coo.qualifying, ["PKFTA", "AKFTA", "RCEP"]);
+});
+
+test("halal certificate: PAB-accredited body (RA 10817); Indonesia date only for Indonesia", () => {
+  const jp = N.navigate({ commodity: "processed", dest: "JP", halal: true }).ship.find((i) => i.key === "halal");
+  assert.match(jp.title, /Philippine Accreditation Bureau/);
+  assert.match(jp.why, /RA 10817/);
+  assert.doesNotMatch(jp.why, /Indonesia/);
+  const id = N.navigate({ commodity: "processed", dest: "ID", halal: true }).ship.find((i) => i.key === "halal");
+  assert.match(id.why, /October 2028.*BPJPH/);
+  // The shared requirement text is not mutated by the Indonesia note.
+  assert.doesNotMatch(N.REQ.halal.why, /Indonesia/);
 });
