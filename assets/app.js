@@ -103,7 +103,9 @@
       $("coo-sub").textContent = res.coo.regimes.length ? "Goods do not meet the preferential origin rules on these figures." : "No preferential agreement with " + res.dest.name + ".";
     } else if (q.length) {
       $("coo-main").textContent = q.map(function (c) { return shortDoc(c); }).join(" or ");
-      $("coo-sub").textContent = q.length > 1 ? "Ask your buyer which one gives the lower duty for your HS code." : "Preferential proof of origin your buyer can claim.";
+      $("coo-sub").textContent = (q.length > 1 ? "Ask your buyer which one gives the lower duty for your HS code." : "Preferential proof of origin your buyer can claim.") +
+        // A route whose rule this tool cannot check (PH-KR FTA) may still give the lower duty: name it here too.
+        (res.coo.unchecked.length ? " Also compare " + res.coo.unchecked.map(shortDoc).join(" and ") + ": this tool cannot check its origin rule (see table below)." : "");
     } else {
       // Unknown results only: a regime that already failed on the figures is not offered.
       $("coo-main").textContent = res.coo.regimes.filter(function (r) { return r.origin.pass !== false; }).map(function (r) { return shortDoc(r.code); }).join(" or ");
@@ -136,6 +138,7 @@
 
     /* CoO table */
     var tb = $("coo-rows"); tb.textContent = "";
+    var heads = tb.parentNode.tHead.rows[0].cells;
     if (!res.coo.regimes.length) {
       var tr0 = el("tr"); var td0 = el("td", null, "No preferential agreement with " + res.dest.name + " in this tool."); td0.colSpan = 4; tr0.appendChild(td0); tb.appendChild(tr0);
     }
@@ -149,6 +152,8 @@
       td.appendChild(el("span", "badge " + badge[0], badge[1]));
       td.appendChild(el("div", "small", r.origin.text));
       tr.appendChild(td);
+      // Labels for the stacked phone layout (tool.css), taken from the table head.
+      Array.prototype.forEach.call(tr.cells, function (c, i) { c.setAttribute("data-label", heads[i].textContent); });
       tb.appendChild(tr);
     });
     $("nonpref").textContent = "Non-preferential CoO: " + res.coo.nonPref.text;

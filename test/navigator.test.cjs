@@ -182,3 +182,15 @@ test("halal certificate: PAB-accredited body (RA 10817); Indonesia date only for
   // The shared requirement text is not mutated by the Indonesia note.
   assert.doesNotMatch(N.REQ.halal.why, /Indonesia/);
 });
+
+test("South Korea: when AKFTA and RCEP pass at exactly 40 %, the unchecked PH-KR route is still named", () => {
+  // Review fix: the headline listed only the passing forms, so the PH-KR FTA dropped out of the summary.
+  const at = N.navigate({ commodity: "processed", dest: "KR", fob: N.parseCentavos("100000"), vnm: N.parseCentavos("60000") });
+  assert.deepEqual(at.coo.qualifying, ["AKFTA", "RCEP"]); // RVC exactly 40 % meets the threshold
+  assert.deepEqual(at.coo.unchecked, ["PKFTA"]);
+  const below = N.navigate({ commodity: "processed", dest: "KR", fob: N.parseCentavos("100000"), vnm: N.parseCentavos("60000.01") });
+  assert.deepEqual(below.coo.qualifying, []);
+  assert.deepEqual(below.coo.unchecked, ["PKFTA"]);
+  assert.equal(below.coo.nonPref.primary, false);
+  assert.deepEqual(N.navigate({ commodity: "processed", dest: "TH", fob: N.parseCentavos("100000"), vnm: N.parseCentavos("1") }).coo.unchecked, []);
+});

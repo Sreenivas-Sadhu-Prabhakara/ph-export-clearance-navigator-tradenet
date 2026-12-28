@@ -288,7 +288,8 @@
     return {
       commodity: c, dest: d, once: once, ship: ship, agencies: agencies,
       destination: destinationRules(c, d.code),
-      coo: { regimes: regimes, qualifying: qualifying.map(function (r) { return r.code; }), nonPref: nonPref, wo: wo },
+      coo: { regimes: regimes, qualifying: qualifying.map(function (r) { return r.code; }), nonPref: nonPref, wo: wo,
+        unchecked: regimes.filter(function (r) { return r.origin.pass == null; }).map(function (r) { return r.code; }) },
       steps: tradenetSteps(once, ship, regimes, nonPref),
       notes: [c.note, c.hintCites && !input.cites ? "If the species is listed under CITES (all orchids are, as are some corals, giant clams and seahorses), tick the CITES box — a separate permit is needed." : null].filter(Boolean)
     };
