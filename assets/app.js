@@ -105,7 +105,8 @@
       $("coo-main").textContent = q.map(function (c) { return shortDoc(c); }).join(" or ");
       $("coo-sub").textContent = q.length > 1 ? "Ask your buyer which one gives the lower duty for your HS code." : "Preferential proof of origin your buyer can claim.";
     } else {
-      $("coo-main").textContent = res.coo.regimes.map(function (r) { return shortDoc(r.code); }).join(" or ");
+      // Unknown results only: a regime that already failed on the figures is not offered.
+      $("coo-main").textContent = res.coo.regimes.filter(function (r) { return r.origin.pass !== false; }).map(function (r) { return shortDoc(r.code); }).join(" or ");
       $("coo-sub").textContent = "Check the origin rule for your HS code (see table below).";
     }
 
