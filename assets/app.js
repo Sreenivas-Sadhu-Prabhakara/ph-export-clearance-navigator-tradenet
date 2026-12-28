@@ -71,7 +71,8 @@
     var commodity = $("commodity").value, dest = $("dest").value;
     var woSel = $("wo").value;
     var fob = money("fob"), vnm = money("vnm");
-    $("money-err").textContent = (fob.err || vnm.err) ? "Enter amounts as plain numbers, e.g. 250000 or 250,000.50 (at most two decimals)." : "";
+    var bad = fob.err ? $("fob").value.trim() : vnm.err ? $("vnm").value.trim() : null;
+    $("money-err").textContent = bad != null ? "Could not read “" + bad + "”. Enter amounts as plain numbers, e.g. 250000 or 250,000.50 (at most two decimals; commas only between thousands)." : "";
 
     var res = N.navigate({
       commodity: commodity, dest: dest,

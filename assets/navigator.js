@@ -192,13 +192,15 @@
   /* ---------- exact decimal parsing ---------- */
   /* "12,345.6" -> 1234560 with places=2. Returns null for anything that is not a plain non-negative decimal. */
   function parseFixed(str, places) {
-    var s = String(str == null ? "" : str).replace(/[,\s₱]/g, "");
-    var m = /^(\d+)(?:\.(\d*))?$/.exec(s);
+    var s = String(str == null ? "" : str).replace(/[\s₱]/g, "");
+    var m = /^([\d,]+)(?:\.(\d*))?$/.exec(s);
     if (!m) return null;
+    // A comma is accepted only as a thousands separator: 100,000 or Indian 1,00,000. "1,5" or "150,00" is refused, not read as 15 or 15000.
+    if (m[1].indexOf(",") >= 0 && !/^\d{1,3}(,\d{3})+$/.test(m[1]) && !/^\d{1,2}(,\d{2})*,\d{3}$/.test(m[1])) return null;
     var frac = (m[2] || "");
     if (frac.length > places) return null;
     while (frac.length < places) frac += "0";
-    var n = Number(m[1] + frac);
+    var n = Number(m[1].replace(/,/g, "") + frac);
     return Number.isSafeInteger(n) ? n : null;
   }
   function parseCentavos(str) { return parseFixed(str, 2); }

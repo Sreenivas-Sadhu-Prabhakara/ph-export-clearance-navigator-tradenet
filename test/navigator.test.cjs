@@ -133,6 +133,14 @@ test("exact decimal parsing and peso formatting", () => {
   assert.equal(N.parseCentavos("-5"), null);
   assert.equal(N.parseCentavos("abc"), null);
   assert.equal(N.parseCentavos(""), null);
+  // Trap 25: commas only as well-formed thousands separators.
+  assert.equal(N.parseCentavos("100,000"), 10000000);
+  assert.equal(N.parseCentavos("1,00,000.50"), 10000050);
+  assert.equal(N.parseCentavos("1,5"), null);
+  assert.equal(N.parseCentavos("150,00"), null);
+  assert.equal(N.parseCentavos("1,00,00"), null);
+  assert.equal(N.parseCentavos("80,50"), null);
+  assert.equal(N.parseCentavos(",100"), null);
   assert.equal(N.parseFixed("40.5", 2), 4050);
   assert.equal(N.pesos(123456789), "₱1,234,567.89");
   assert.equal(N.pesos(5), "₱0.05");
