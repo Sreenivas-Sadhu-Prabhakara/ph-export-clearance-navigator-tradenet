@@ -78,7 +78,8 @@
       commodity: commodity, dest: dest,
       cites: $("cites").checked, woodPack: $("woodPack").checked, halal: $("halal").checked,
       wo: woSel === "auto" ? null : woSel === "yes",
-      fob: fob.v, vnm: vnm.v == null ? 0 : vnm.v, thresholdBp: thresholdBp
+      // An unreadable amount must not be tested as 0 (that reads as 100 % RVC, a false "Qualifies").
+      fob: (fob.err || vnm.err) ? null : fob.v, vnm: vnm.v == null ? 0 : vnm.v, thresholdBp: thresholdBp
     });
     last = res;
 

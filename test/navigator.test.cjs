@@ -202,3 +202,12 @@ test("South Korea: when AKFTA and RCEP pass at exactly 40 %, the unchecked PH-KR
   assert.equal(below.coo.nonPref.primary, false);
   assert.deepEqual(N.navigate({ commodity: "processed", dest: "TH", fob: N.parseCentavos("100000"), vnm: N.parseCentavos("1") }).coo.unchecked, []);
 });
+
+test("an unreadable amount is not tested: no FOB means no pass, never a 100 % RVC", () => {
+  // app.js passes fob: null when either amount fails to parse; a zero VNM must not then read as qualifying.
+  assert.equal(N.parseCentavos("150,00"), null);
+  const r = N.navigate({ commodity: "processed", dest: "KR", fob: null, vnm: 0 });
+  assert.deepEqual(r.coo.qualifying, []);
+  assert.deepEqual(r.coo.unchecked, ["PKFTA", "AKFTA", "RCEP"]);
+  assert.equal(r.coo.nonPref.primary, false);
+});
